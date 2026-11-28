@@ -25,6 +25,15 @@ export default class ProductDetails {
     cartItems.push(this.product);
     setLocalStorage("so-cart", cartItems);
     updateCartCount();
+  
+    const cartIcon = document.querySelector(".cart svg");
+  
+    if (cartIcon) {
+      cartIcon.classList.remove("cart-animate");
+      void cartIcon.getBoundingClientRect();
+      cartIcon.classList.add("cart-animate");
+    }
+  
     alertMessage(`${this.product.Name} was added to your cart.`, false);
   }
 

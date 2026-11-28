@@ -386,3 +386,29 @@ footer {
   padding: 0.25rem 0.5rem;
   font-size: 1rem;
 }
+
+/*Animated bakcpack*/
+
+@keyframes cart-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  40% {
+    transform: translateY(-8px);
+  }
+
+  70% {
+    transform: translateY(-3px);
+  }
+}
+
+.cart svg.cart-animate {
+  animation: cart-bounce 450ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart svg.cart-animate {
+    animation: none;
+  }
+}
